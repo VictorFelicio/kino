@@ -8,9 +8,7 @@ interface ContainerProps {
 
 export default function Container(props: ContainerProps) {
     return (
-        <div
-            className={mergeClass('w-full max-w-screen-xl mx-auto p-4', { 'py-20': props.bigPadding }, props.className)}
-        >
+        <div className={mergeClass('w-full max-w-7xl mx-auto p-4', { 'py-20': props.bigPadding }, props.className)}>
             {props.children}
         </div>
     );
