@@ -6,7 +6,7 @@ import Wrap from '@/components/template/Wrap';
 
 export default function Home() {
     return (
-        <Carousel automaticSlide>
+        <Carousel>
             <p>text1</p>
             <p>text2</p>
             <p>text3</p>

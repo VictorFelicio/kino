@@ -16,11 +16,17 @@ interface NextButtonProps {
     left?: boolean;
     right?: boolean;
     children: React.ReactNode;
+    onClick: () => void;
+    onMouseEnter: () => void;
+    onMouseLeave: () => void;
 }
 
 function NextButton(props: NextButtonProps) {
     return (
         <button
+            onClick={props.onClick}
+            onMouseEnter={props.onMouseEnter}
+            onMouseLeave={props.onMouseLeave}
             className={mergeClass(
                 `
                 group absolute top-0 flex h-full
@@ -155,12 +161,22 @@ export default function Carousel(props: CarouselProps) {
                 </Wrap>
             </Container>
 
-            <NextButton left>
+            <NextButton
+                left
+                onClick={previousSlide}
+                onMouseEnter={stopSlide}
+                onMouseLeave={startSlide}
+            >
                 <CaretLeftIcon size={20} />
                 <span className="hidden">Anterior</span>
             </NextButton>
 
-            <NextButton right>
+            <NextButton
+                right
+                onClick={nextSlide}
+                onMouseEnter={stopSlide}
+                onMouseLeave={startSlide}
+            >
                 <CaretRightIcon size={20} />
                 <span className="hidden">Próximo</span>
             </NextButton>

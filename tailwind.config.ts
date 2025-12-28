@@ -8,17 +8,7 @@ const config: Config = {
         './src/**/*.{js,ts,jsx,tsx}',
     ],
     theme: {
-        extend: {
-            animation: {
-                timer: 'wiggle 1s ease-in-out',
-            },
-            keyframes: {
-                timer: {
-                    '0%': { width: '0' },
-                    '100%': { width: '100%' },
-                },
-            },
-        },
+        extend: {},
     },
     plugins: [],
 };
