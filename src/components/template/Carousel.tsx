@@ -1,5 +1,6 @@
 'use client';
-import { Children, cloneElement, JSX, useRef, useState } from 'react';
+
+import { Children, cloneElement, JSX, useEffect, useRef, useState } from 'react';
 import Wrap from './Wrap';
 import Container from './Container';
 import Flex from './Flex';
@@ -22,20 +23,20 @@ function NextButton(props: NextButtonProps) {
         <button
             className={mergeClass(
                 `
-                        group absolute top-0 flex h-full
-                        cursor-pointer items-center justify-center px-4
-                        focus:outline-none
-                        `,
+                group absolute top-0 flex h-full
+                cursor-pointer items-center justify-center px-4
+                focus:outline-none
+                `,
                 { 'left-0': props.left, 'right-0': props.right }
             )}
         >
             <span
-                className={`
-                            inline-flex h-10 w-10 items-center justify-center
-                            rounded-full bg-gray-700/30
-                            group-focus:outline-none group-focus:ring-4 group-focus:ring-white
-                            group-hover:bg-gray-800/60
-                            `}
+                className="
+                inline-flex h-10 w-10 items-center justify-center
+                rounded-full bg-gray-700/30
+                group-focus:outline-none group-focus:ring-4 group-focus:ring-white
+                group-hover:bg-gray-800/60
+                "
             >
                 {props.children}
             </span>
@@ -45,24 +46,89 @@ function NextButton(props: NextButtonProps) {
 
 export default function Carousel(props: CarouselProps) {
     const NUMBER_OF_ITENS = props.children.length;
+    const lastIndex = NUMBER_OF_ITENS - 1;
 
-    const [nowIndex, setNowIndex] = useState(0);
-    const carouselRef = useRef(null);
-    const intervalRef = useRef(null);
-    const animationRef = useRef(null);
+    const [nowIndex, setNowIndex] = useState<number>(0);
+
+    const carouselRef = useRef<HTMLDivElement | null>(null);
+    const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+    const animationRef = useRef<HTMLDivElement | null>(null);
+
+    const TIME = 5000;
+
+    function startSlide() {
+        if (!props.automaticSlide) return;
+
+        if (animationRef.current) {
+            animationRef.current.style.display = 'block';
+        }
+
+        intervalRef.current = setInterval(() => {
+            if (animationRef.current) {
+                animationRef.current.style.display = 'block';
+            }
+            nextSlide();
+        }, TIME);
+    }
+
+    function stopSlide() {
+        if (animationRef.current) {
+            animationRef.current.style.display = 'none';
+        }
+
+        if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+        }
+    }
+
+    useEffect(() => {
+        if (!carouselRef.current) return;
+
+        const itens = Array.from(carouselRef.current.children);
+        const widht = carouselRef.current.offsetWidth;
+
+        itens.forEach((item: any, i: number) => {
+            item.style.transform = `translateX(${(i - nowIndex) * widht}px)`;
+        });
+    }, [nowIndex]);
+
+    function nextSlide() {
+        setNowIndex((prevIndex: number) => {
+            return prevIndex === lastIndex ? 0 : prevIndex + 1;
+        });
+    }
+
+    function previousSlide() {
+        setNowIndex((prevIndex: number) => {
+            return prevIndex === 0 ? lastIndex : prevIndex - 1;
+        });
+    }
+
+    useEffect(() => {
+        startSlide();
+        return () => stopSlide();
+    }, [NUMBER_OF_ITENS]);
 
     return (
-        <Wrap>
-            <Container>
+        <Wrap className="relative">
+            <Container className="relative">
                 <Wrap>
-                    <div className="relative rounded-lg mb-5">
+                    <div
+                        className="relative rounded-lg mb-5"
+                        ref={carouselRef}
+                        onMouseEnter={stopSlide}
+                        onMouseLeave={startSlide}
+                    >
                         {Children.map(props.children, (element: JSX.Element, i) => {
                             const elementProps = element.props;
                             return cloneElement(element, {
+                                ...elementProps,
                                 className: `${i === nowIndex ? '' : 'hidden'}`,
                             });
                         })}
                     </div>
+
                     <Flex className="absolute bottom-5 left-1/2 z-30 translate-x-1/2 gap-2">
                         {Array.from({ length: NUMBER_OF_ITENS }).map((_, i) => {
                             return (
@@ -71,10 +137,21 @@ export default function Carousel(props: CarouselProps) {
                                     className={mergeClass('h-3 w-3 rounded-full bg-gray-800', {
                                         'bg-gray-500': i === nowIndex,
                                     })}
-                                ></button>
+                                    onClick={() => {}}
+                                />
                             );
                         })}
                     </Flex>
+                </Wrap>
+
+                <Wrap className="absolute h-1 bottom-0">
+                    <div
+                        ref={animationRef}
+                        onAnimationEnd={() => {
+                            animationRef.current!.style.display = 'none';
+                        }}
+                        className="rounded-lg h-full animate-[timer_4.8s_ease-in-out] bg-red-500"
+                    ></div>
                 </Wrap>
             </Container>
 
@@ -82,6 +159,7 @@ export default function Carousel(props: CarouselProps) {
                 <CaretLeftIcon size={20} />
                 <span className="hidden">Anterior</span>
             </NextButton>
+
             <NextButton right>
                 <CaretRightIcon size={20} />
                 <span className="hidden">Próximo</span>
