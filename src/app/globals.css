@@ -3,6 +3,10 @@
 @source inline("grid-cols-{1..12}");
 @source inline("grid-rows-{1..12}");
 
+@source inline("text-left");
+@source inline("text-center");
+@source inline("text-right");
+
 :root {
     --background: #ffffff;
     --foreground: #171717;
