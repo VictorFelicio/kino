@@ -1,12 +1,14 @@
 'use client';
+import Wrap from '@/components/template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Catalog() {
     const { getMoviesLauch } = useMovieDbApi();
+    const [movies, setMovies] = useState<Movie[]>([]);
 
     useEffect(() => {
-        getMoviesLauch().then(console.log);
+        getMoviesLauch().then(setMovies);
     }, []);
-    return <div className="text-6xl font-bold text-white">catalogo de Filmes</div>;
+    return <Wrap>{JSON.stringify(movies)}</Wrap>;
 }

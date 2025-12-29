@@ -1,5 +1,5 @@
 const BASE_URL = process.env.NEXT_PUBLIC_URL_BASE;
-const BG_MOVIE_URL = process.env.NEXT_PUBLIC_BG_FILE_URL;
+const BG_MOVIE_URL = process.env.NEXT_PUBLIC_BG_MOVIE_URL;
 const READER_TOKEN = process.env.NEXT_PUBLIC_READING_TOKEN;
 export default function useMovieDbApi() {
     async function get(pathUrl: string, params?: string) {
@@ -26,12 +26,27 @@ export default function useMovieDbApi() {
         }
     }
 
-    async function getMoviesLauch() {
+    function formatImageUrl(url: string) {
+        if (!url) return;
+        return `${BG_MOVIE_URL}${url}`;
+    }
+
+    async function getMoviesLauch(): Promise<Movie[]> {
         const { json, status } = await get('movie/now_playing');
 
         const slicedResponse = json.results.slice(0, 12);
 
-        return slicedResponse;
+        return slicedResponse.map((item: any) => {
+            return {
+                id: item.id,
+                title: item.title,
+                description: item.description,
+                backdrop_path: formatImageUrl(item.backdrop_path),
+                poster_path: formatImageUrl(item.poster_path),
+                vote_average: item.vote_average,
+                release_date: new Date(item.release_date),
+            };
+        });
     }
 
     return {
