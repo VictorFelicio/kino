@@ -1,5 +1,6 @@
 'use client';
 import MovieCardHighlight from '@/components/Movie/MovieCardHighlight';
+import MovieList from '@/components/Movie/MovieList';
 import Carousel from '@/components/template/Carousel';
 import Wrap from '@/components/template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
@@ -25,6 +26,10 @@ export default function Catalog() {
                     );
                 })}
             </Carousel>
+            <MovieList
+                movies={movies}
+                title="Últimos lançamentos"
+            />
         </Wrap>
     );
 }

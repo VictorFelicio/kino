@@ -11,9 +11,13 @@ interface GridProps {
 export default function Grid(props: GridProps) {
     return (
         <div
-            className={mergeClass(`grid grid-rows-${props.numRows ?? 1}`, {
-                [`grid-cols-${props.numCols}`]: props.column,
-            })}
+            className={mergeClass(
+                `grid grid-rows-${props.numRows ?? 1}`,
+                {
+                    [`grid-cols-${props.numCols}`]: props.column,
+                },
+                props.className
+            )}
         >
             {props.children}
         </div>
