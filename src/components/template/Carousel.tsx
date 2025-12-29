@@ -60,7 +60,7 @@ export default function Carousel(props: CarouselProps) {
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const animationRef = useRef<HTMLDivElement | null>(null);
 
-    const TIME = 5000;
+    const TIME = 10000;
 
     function startSlide() {
         if (!props.automaticSlide) return;
@@ -135,15 +135,17 @@ export default function Carousel(props: CarouselProps) {
                         })}
                     </div>
 
-                    <Flex className="absolute bottom-5 left-1/2 z-30 translate-x-1/2 gap-2">
+                    <Flex className="bottom-5 z-30 gap-3">
                         {Array.from({ length: NUMBER_OF_ITENS }).map((_, i) => {
                             return (
                                 <button
                                     key={i}
-                                    className={mergeClass('h-3 w-3 rounded-full bg-gray-800', {
+                                    className={mergeClass('h-3 w-3 rounded-full bg-gray-800 cursor-pointer', {
                                         'bg-gray-500': i === nowIndex,
                                     })}
-                                    onClick={() => {}}
+                                    onClick={() => {
+                                        setNowIndex(i);
+                                    }}
                                 />
                             );
                         })}
@@ -156,7 +158,7 @@ export default function Carousel(props: CarouselProps) {
                         onAnimationEnd={() => {
                             animationRef.current!.style.display = 'none';
                         }}
-                        className="rounded-lg h-full animate-[timer_4.8s_ease-in-out] bg-red-500"
+                        className="rounded-lg h-full animate-[timer_9.8s_ease-in-out] bg-red-500"
                     ></div>
                 </Wrap>
             </Container>

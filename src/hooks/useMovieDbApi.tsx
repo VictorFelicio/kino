@@ -36,11 +36,13 @@ export default function useMovieDbApi() {
 
         const slicedResponse = json.results.slice(0, 12);
 
+        console.log(slicedResponse);
+
         return slicedResponse.map((item: any) => {
             return {
                 id: item.id,
                 title: item.title,
-                description: item.description,
+                description: item.overview,
                 backdrop_path: formatImageUrl(item.backdrop_path),
                 poster_path: formatImageUrl(item.poster_path),
                 vote_average: item.vote_average,

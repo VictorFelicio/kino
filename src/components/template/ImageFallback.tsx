@@ -22,7 +22,7 @@ export default function ImageFallback(props: ImageFallbackProps) {
         return (
             <Flex
                 col
-                className="h-full w-full absolute -z-30 border-2 border-red-500"
+                className="h-full w-full absolute -z-30"
             >
                 {props.children}
             </Flex>
@@ -34,7 +34,7 @@ export default function ImageFallback(props: ImageFallbackProps) {
             fill
             alt={props.imgAlt}
             src={props.url}
-            className={mergeClass(`object-cover border-2 border-blue-600`, props.className)}
+            className={mergeClass(`object-cover`, props.className)}
             sizes="80vw"
         />
     );
