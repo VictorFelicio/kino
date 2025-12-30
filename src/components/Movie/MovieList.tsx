@@ -20,7 +20,12 @@ export default function MovieList(props: MovieListProps) {
             />
             <Grid className="md:grid-cols-2 lg:grid-cols-3 py-5">
                 {props.movies.map((movie) => {
-                    return <MovieCard movie={movie} />;
+                    return (
+                        <MovieCard
+                            movie={movie}
+                            key={movie.id}
+                        />
+                    );
                 })}
             </Grid>
         </Container>

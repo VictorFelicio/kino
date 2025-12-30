@@ -51,7 +51,18 @@ export default function useMovieDbApi() {
         });
     }
 
+    async function getGenres(movieId: string) {
+        const { json } = await get(`/movie/${movieId}`);
+        return json.genres.map((genre: any) => {
+            return {
+                id: genre.id,
+                name: genre.name,
+            };
+        });
+    }
+
     return {
         getMoviesLauch,
+        getGenres,
     };
 }

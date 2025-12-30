@@ -7,3 +7,8 @@ interface Movie {
     vote_average: number;
     release_date: Date;
 }
+
+type Genre = {
+    id: string;
+    name: string;
+};
