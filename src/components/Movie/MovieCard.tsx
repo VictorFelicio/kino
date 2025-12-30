@@ -16,7 +16,7 @@ export default function MovieCard(props: MovieCardProps) {
     return (
         <Wrap
             className={mergeClass(
-                `rounded-2xl h-60 max-h-60 bg-black border border-white/20 group-hover:border-red-kino relative z-20`,
+                `rounded-2xl h-60 max-h-60 bg-black border border-white/20 relative z-20`,
                 props.className
             )}
         >
