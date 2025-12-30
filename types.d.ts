@@ -8,7 +8,21 @@ interface Movie {
     release_date: Date;
 }
 
+interface MovieDetails extends Movie {
+    originalTitle: string;
+    genres: Genre[];
+    actors: Actor[];
+    duration: number;
+}
+
 type Genre = {
     id: string;
     name: string;
+};
+
+type Actor = {
+    id: string;
+    name: string;
+    avatar: string;
+    character: string;
 };

@@ -5,6 +5,7 @@ import { mergeClass } from '@/utils/mergeClass';
 
 interface GenresProps {
     idMovie: string;
+    genresDefault?: Genre[];
     isBig?: boolean;
 }
 
@@ -13,6 +14,10 @@ export default function Genres(props: GenresProps) {
     const { getGenres } = useMovieDbApi();
 
     useEffect(() => {
+        if (props.genresDefault && props.genresDefault?.length > 0) {
+            setGenres(props.genresDefault);
+            return;
+        }
         getGenres(props.idMovie).then(setGenres);
     }, []);
 

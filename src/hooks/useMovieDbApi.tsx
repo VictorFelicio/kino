@@ -61,8 +61,40 @@ export default function useMovieDbApi() {
         });
     }
 
+    async function getMovieDetails(idMovie: string): Promise<MovieDetails> {
+        const { json } = await get(`/movie/${idMovie}`, 'append_to_response=credits');
+        console.log(json);
+
+        return {
+            id: json.id,
+            title: json.title,
+            description: json.overview,
+            backdrop_path: formatImageUrl(json.backdrop_path) as string,
+            poster_path: formatImageUrl(json.poster_path) as string,
+            vote_average: json.vote_average,
+            release_date: new Date(json.release_date),
+            originalTitle: json.original_title,
+            genres: json.genres.map((g: any) => {
+                return {
+                    id: g.id,
+                    name: g.name,
+                };
+            }),
+            actors: json.credits.cast.slice(0, 10).map((a: any) => {
+                return {
+                    id: a.id,
+                    name: a.name,
+                    avatar: formatImageUrl(a.profile_path),
+                    character: a.character,
+                };
+            }),
+            duration: json.runtime,
+        };
+    }
+
     return {
         getMoviesLauch,
         getGenres,
+        getMovieDetails,
     };
 }
