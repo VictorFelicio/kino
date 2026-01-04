@@ -92,9 +92,26 @@ export default function useMovieDbApi() {
         };
     }
 
+    async function getSimilarMovies(idMovie: string): Promise<Movie[]> {
+        const { json } = await get(`/movie/${idMovie}/similar`);
+        const selected = json.results.slice(0, 9);
+        return selected.map((item: any) => {
+            return {
+                id: item.id,
+                title: item.title,
+                description: item.overview,
+                backdrop_path: formatImageUrl(item.backdrop_path),
+                poster_path: formatImageUrl(item.poster_path),
+                vote_average: item.vote_average,
+                release_date: new Date(item.release_date),
+            };
+        });
+    }
+
     return {
         getMoviesLauch,
         getGenres,
         getMovieDetails,
+        getSimilarMovies,
     };
 }

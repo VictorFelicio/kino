@@ -2,6 +2,7 @@
 
 import Cast from '@/components/Movie/Cast';
 import MovieDetailsCard from '@/components/Movie/MovieDetailsCard';
+import SimiliarMovie from '@/components/Movie/SimiliarMovie';
 import Wrap from '@/components/template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
 import { useParams } from 'next/navigation';
@@ -19,6 +20,7 @@ export default function Movie() {
         <Wrap>
             {movieDetails && <MovieDetailsCard movie={movieDetails} />}
             <Wrap>{movieDetails?.actors && <Cast cast={movieDetails.actors} />}</Wrap>
+            <SimiliarMovie idMovie={id as string} />
         </Wrap>
     );
 }
