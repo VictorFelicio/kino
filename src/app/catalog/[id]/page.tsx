@@ -1,5 +1,6 @@
 'use client';
 
+import Cast from '@/components/Movie/Cast';
 import MovieDetailsCard from '@/components/Movie/MovieDetailsCard';
 import Wrap from '@/components/template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
@@ -14,5 +15,10 @@ export default function Movie() {
     useEffect(() => {
         getMovieDetails(id as string).then(setMovieDetails);
     }, []);
-    return <Wrap>{movieDetails && <MovieDetailsCard movie={movieDetails} />}</Wrap>;
+    return (
+        <Wrap>
+            {movieDetails && <MovieDetailsCard movie={movieDetails} />}
+            <Wrap>{movieDetails?.actors && <Cast cast={movieDetails.actors} />}</Wrap>
+        </Wrap>
+    );
 }
