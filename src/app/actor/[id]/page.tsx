@@ -1,4 +1,6 @@
 'use client';
+import ActorDetails from '@/components/Actor/ActorDetails';
+import AvatarActor from '@/components/Actor/AvatarActor';
 import Container from '@/components/template/Container';
 import Wrap from '@/components/template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
@@ -18,8 +20,19 @@ export default function Actor() {
 
     return (
         <Wrap>
-            <Container className="mt-32 md:mt-44 min-h-96 w-full">
-                <div>{}</div>
+            <Container
+                bigPadding
+                className="mt-32 md:mt-44 min-h-96 w-full"
+            >
+                {actorDetails && (
+                    <>
+                        <AvatarActor
+                            url={actorDetails?.avatar}
+                            imgAlt={actorDetails?.name}
+                        />
+                        <ActorDetails actor={actorDetails} />
+                    </>
+                )}
             </Container>
         </Wrap>
     );
