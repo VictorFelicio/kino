@@ -1,3 +1,4 @@
+'use client';
 import { XCircleIcon } from '@phosphor-icons/react';
 import Description from '../template/Description';
 import Flex from '../template/Flex';

@@ -1,20 +1,15 @@
 import useMovieDbApi from '@/hooks/useMovieDbApi';
 import Container from '../template/Container';
-
-import { useEffect, useState } from 'react';
 import MovieList from '../Movie/MovieList';
 
 interface ActorSimiliarMovieProps {
     idActor: string;
 }
 
-export default function ActorSimiliarMovie(props: ActorSimiliarMovieProps) {
-    const [movies, setMovies] = useState<Movie[]>([]);
+export default async function ActorSimiliarMovie(props: ActorSimiliarMovieProps) {
     const { getActorSimilarMovies } = useMovieDbApi();
+    const movies: Movie[] = await getActorSimilarMovies(props.idActor);
 
-    useEffect(() => {
-        getActorSimilarMovies(props.idActor).then(setMovies);
-    }, []);
     return (
         <Container className="">
             <MovieList

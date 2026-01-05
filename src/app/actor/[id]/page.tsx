@@ -1,4 +1,3 @@
-'use client';
 import ActorDetails from '@/components/Actor/ActorDetails';
 import ActorSimiliarMovie from '@/components/Actor/ActorSimiliarMovie';
 import Album from '@/components/Actor/Album';
@@ -6,17 +5,11 @@ import AvatarActor from '@/components/Actor/AvatarActor';
 import Container from '@/components/template/Container';
 import Wrap from '@/components/template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
-import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
 
-export default function Actor() {
-    const [actorDetails, setActorDetails] = useState<ActorDetails | null>();
-    const { id } = useParams();
+export default async function Actor(props: any) {
+    const { id } = await props.params;
     const { getActorDetails } = useMovieDbApi();
-
-    useEffect(() => {
-        getActorDetails(String(id)).then(setActorDetails);
-    }, []);
+    const actorDetails = await getActorDetails(String(id));
 
     console.log(actorDetails);
 
@@ -36,8 +29,8 @@ export default function Actor() {
                     </>
                 )}
             </Container>
-            {actorDetails && <Album idActor={id as string} />}
-            {actorDetails && <ActorSimiliarMovie idActor={id as string} />}
+            <Album idActor={id} />
+            <ActorSimiliarMovie idActor={id} />
         </Wrap>
     );
 }

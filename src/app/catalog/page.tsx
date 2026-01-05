@@ -1,18 +1,13 @@
-'use client';
 import MovieCardHighlight from '@/components/Movie/MovieCardHighlight';
 import MovieList from '@/components/Movie/MovieList';
 import Carousel from '@/components/template/Carousel';
 import Wrap from '@/components/template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
-import { useEffect, useState } from 'react';
 
-export default function Catalog() {
+export default async function Catalog() {
     const { getMoviesLauch } = useMovieDbApi();
-    const [movies, setMovies] = useState<Movie[]>([]);
 
-    useEffect(() => {
-        getMoviesLauch().then(setMovies);
-    }, []);
+    const movies: Movie[] = await getMoviesLauch();
 
     return (
         <Wrap>
@@ -28,7 +23,7 @@ export default function Catalog() {
             </Carousel>
             <MovieList
                 movies={movies}
-                title="Últimos lançamentos"
+                title="Últimos Lançamentos"
             />
         </Wrap>
     );

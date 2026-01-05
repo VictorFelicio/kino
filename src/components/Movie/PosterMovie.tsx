@@ -1,3 +1,4 @@
+'use client';
 import { FilmSlateIcon } from '@phosphor-icons/react';
 import ImageFallback from '../template/ImageFallback';
 import Wrap from '../template/Wrap';

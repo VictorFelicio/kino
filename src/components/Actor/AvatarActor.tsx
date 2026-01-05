@@ -1,3 +1,4 @@
+'use client';
 import { UserIcon } from '@phosphor-icons/react';
 import Flex from '../template/Flex';
 import ImageFallback from '../template/ImageFallback';

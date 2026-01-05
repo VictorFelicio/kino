@@ -1,5 +1,3 @@
-'use client';
-import { useEffect, useState } from 'react';
 import Title from '../template/Title';
 import Wrap from '../template/Wrap';
 import useMovieDbApi from '@/hooks/useMovieDbApi';
@@ -12,24 +10,20 @@ interface AlbumProps {
     idActor: string;
 }
 
-export default function Album(props: AlbumProps) {
-    const [images, setImages] = useState<string[][]>([]);
-
+export default async function Album(props: AlbumProps) {
     const { getImagesActor } = useMovieDbApi();
 
-    useEffect(() => {
-        getImagesActor(props.idActor).then((imagesAPI) => {
-            const imagesBySlide = 3;
-            let imagesRest = imagesAPI;
+    const imagesResponse = await getImagesActor(props.idActor);
 
-            const result = [];
-            while (imagesRest.length >= imagesBySlide) {
-                result.push(imagesRest.splice(0, imagesBySlide));
-            }
+    const imagesBySlide = 3;
 
-            setImages(result);
-        });
-    }, []);
+    let imagesRest = imagesResponse;
+
+    const images = [];
+
+    while (imagesRest.length >= imagesBySlide) {
+        images.push(imagesRest.splice(0, imagesBySlide));
+    }
 
     if (images.length <= 0) return;
 
