@@ -120,11 +120,17 @@ export default function useMovieDbApi() {
         };
     }
 
+    async function getImagesActor(idActor: string) {
+        const { json } = await get(`/person/${idActor}/images`);
+        return json.profiles.map((img: any) => formatImageUrl(img.file_path));
+    }
+
     return {
         getMoviesLauch,
         getGenres,
         getMovieDetails,
         getSimilarMovies,
         getActorDetails,
+        getImagesActor,
     };
 }
