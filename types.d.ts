@@ -26,3 +26,13 @@ type Actor = {
     avatar: string;
     character: string;
 };
+
+type ActorDetails = {
+    id: string;
+    name: string;
+    avatar: string;
+    biography: string;
+    birth: Date;
+    gender: string;
+    birthLocal: string;
+};

@@ -7,6 +7,7 @@ import Title from '../template/Title';
 import Flex from '../template/Flex';
 import ImageFallback from '../template/ImageFallback';
 import { UserIcon } from '@phosphor-icons/react';
+import Link from 'next/link';
 
 interface CastProps {
     cast: Actor[];
@@ -41,60 +42,64 @@ export default function Cast(props: CastProps) {
             />
             <Flex className="flex-wrap mt-14">
                 {props.cast.map((actor, idx) => (
-                    <div
-                        className="group relative -mr-4"
-                        key={actor.name}
-                        onMouseEnter={() => setHoveredIndex(idx)}
-                        onMouseLeave={() => setHoveredIndex(null)}
+                    <Link
+                        href={`/actor/${actor.id}`}
+                        key={actor.id}
                     >
-                        <AnimatePresence>
-                            {hoveredIndex === idx && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20, scale: 0.6 }}
-                                    animate={{
-                                        opacity: 1,
-                                        y: 0,
-                                        scale: 1,
-                                        transition: {
-                                            type: 'spring',
-                                            stiffness: 260,
-                                            damping: 10,
-                                        },
-                                    }}
-                                    exit={{ opacity: 0, y: 20, scale: 0.6 }}
-                                    style={{
-                                        translateX: translateX,
-                                        rotate: rotate,
-                                        whiteSpace: 'nowrap',
-                                    }}
-                                    className="absolute -top-16 left-1/4 z-50 flex -translate-x-1/2 flex-col items-center justify-center rounded-md bg-black px-4 py-2 text-xs shadow-xl"
-                                >
-                                    <div className="absolute inset-x-10 -bottom-px z-30 h-px w-[20%] bg-linear-to-r from-transparent via-emerald-500 to-transparent" />
-                                    <div className="absolute -bottom-px left-10 z-30 h-px w-[40%] bg-linear-to-r from-transparent via-sky-500 to-transparent" />
-                                    <div className="relative z-30 text-base font-bold text-white">
-                                        {actor.character}
-                                    </div>
-                                    <div className="text-xs text-white">{actor.name}</div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
                         <div
-                            className={`h-24 w-24 rounded-full
+                            className="group relative -mr-4"
+                            onMouseEnter={() => setHoveredIndex(idx)}
+                            onMouseLeave={() => setHoveredIndex(null)}
+                        >
+                            <AnimatePresence>
+                                {hoveredIndex === idx && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 20, scale: 0.6 }}
+                                        animate={{
+                                            opacity: 1,
+                                            y: 0,
+                                            scale: 1,
+                                            transition: {
+                                                type: 'spring',
+                                                stiffness: 260,
+                                                damping: 10,
+                                            },
+                                        }}
+                                        exit={{ opacity: 0, y: 20, scale: 0.6 }}
+                                        style={{
+                                            translateX: translateX,
+                                            rotate: rotate,
+                                            whiteSpace: 'nowrap',
+                                        }}
+                                        className="absolute -top-16 left-1/4 z-50 flex -translate-x-1/2 flex-col items-center justify-center rounded-md bg-black px-4 py-2 text-xs shadow-xl"
+                                    >
+                                        <div className="absolute inset-x-10 -bottom-px z-30 h-px w-[20%] bg-linear-to-r from-transparent via-emerald-500 to-transparent" />
+                                        <div className="absolute -bottom-px left-10 z-30 h-px w-[40%] bg-linear-to-r from-transparent via-sky-500 to-transparent" />
+                                        <div className="relative z-30 text-base font-bold text-white">
+                                            {actor.character}
+                                        </div>
+                                        <div className="text-xs text-white">{actor.name}</div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                            <div
+                                className={`h-24 w-24 rounded-full
                                 border-2 border-white relative transition duration-500
                                 group-hover:scale-110 group-hover:z-30 group-hover:not-(:ho):
                             `}
-                        >
-                            <ImageFallback
-                                url={actor.avatar}
-                                imgAlt={`Foto do ator ${actor.name}`}
-                                className="rounded-full"
                             >
-                                <Flex className={'bg-black'}>
-                                    <UserIcon className="w-10 h-10 text-gray-200" />
-                                </Flex>
-                            </ImageFallback>
+                                <ImageFallback
+                                    url={actor.avatar}
+                                    imgAlt={`Foto do ator ${actor.name}`}
+                                    className="rounded-full"
+                                >
+                                    <Flex className={'bg-black'}>
+                                        <UserIcon className="w-10 h-10 text-gray-200" />
+                                    </Flex>
+                                </ImageFallback>
+                            </div>
                         </div>
-                    </div>
+                    </Link>
                 ))}
             </Flex>
         </Container>

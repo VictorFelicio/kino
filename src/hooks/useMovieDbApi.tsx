@@ -107,11 +107,24 @@ export default function useMovieDbApi() {
             };
         });
     }
+    async function getActorDetails(idActor: string): Promise<ActorDetails> {
+        const { json } = await get(`/person/${idActor}`);
+        return {
+            id: json.id,
+            name: json.name,
+            biography: json.biography,
+            avatar: formatImageUrl(json.profile_path),
+            birth: new Date(json.birthday),
+            birthLocal: json.place_of_birth,
+            gender: json.gender === 1 ? 'Feminio' : 'Masculino',
+        };
+    }
 
     return {
         getMoviesLauch,
         getGenres,
         getMovieDetails,
         getSimilarMovies,
+        getActorDetails,
     };
 }
