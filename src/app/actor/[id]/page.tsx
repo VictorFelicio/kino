@@ -18,7 +18,9 @@ export default function Actor() {
 
     return (
         <Wrap>
-            <Container className="mt-32 md:mt-44 min-h-96 w-full"></Container>
+            <Container className="mt-32 md:mt-44 min-h-96 w-full">
+                <div>{}</div>
+            </Container>
         </Wrap>
     );
 }
