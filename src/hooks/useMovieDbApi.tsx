@@ -33,11 +33,7 @@ export default function useMovieDbApi() {
 
     async function getMoviesLauch(): Promise<Movie[]> {
         const { json, status } = await get('movie/now_playing');
-
         const slicedResponse = json.results.slice(0, 12);
-
-        console.log(slicedResponse);
-
         return slicedResponse.map((item: any) => {
             return {
                 id: item.id,
@@ -107,13 +103,14 @@ export default function useMovieDbApi() {
             };
         });
     }
+
     async function getActorDetails(idActor: string): Promise<ActorDetails> {
         const { json } = await get(`/person/${idActor}`);
         return {
             id: json.id,
             name: json.name,
             biography: json.biography,
-            avatar: formatImageUrl(json.profile_path),
+            avatar: formatImageUrl(json.profile_path) ?? '',
             birth: new Date(json.birthday),
             birthLocal: json.place_of_birth,
             gender: json.gender === 1 ? 'Feminio' : 'Masculino',
@@ -125,6 +122,22 @@ export default function useMovieDbApi() {
         return json.profiles.map((img: any) => formatImageUrl(img.file_path));
     }
 
+    async function getActorSimilarMovies(idActor: string): Promise<Movie[]> {
+        const { json } = await get(`/person/${idActor}/movie_credits`);
+        const selected = json.cast.slice(0, 9);
+        return selected.map((item: any) => {
+            return {
+                id: item.id,
+                title: item.title,
+                description: item.overview,
+                backdrop_path: formatImageUrl(item.backdrop_path),
+                poster_path: formatImageUrl(item.poster_path),
+                vote_average: item.vote_average,
+                release_date: new Date(item.release_date),
+            };
+        });
+    }
+
     return {
         getMoviesLauch,
         getGenres,
@@ -132,5 +145,6 @@ export default function useMovieDbApi() {
         getSimilarMovies,
         getActorDetails,
         getImagesActor,
+        getActorSimilarMovies,
     };
 }

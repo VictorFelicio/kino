@@ -25,7 +25,7 @@ export default function MovieCard(props: MovieCardProps) {
                 imgAlt={`Imagem do fundo do filme ${props.movie.title}`}
                 className="opacity-40 group-hover:opacity-15 transition-all"
             >
-                <FilmSlateIcon className={'w-1/2 h-2/3 transition-all'} />
+                <FilmSlateIcon className={'w-1/2 h-2/3 transition-all text-slate-800'} />
             </ImageFallback>
             <Flex
                 col

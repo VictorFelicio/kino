@@ -1,5 +1,6 @@
 'use client';
 import ActorDetails from '@/components/Actor/ActorDetails';
+import ActorSimiliarMovie from '@/components/Actor/ActorSimiliarMovie';
 import Album from '@/components/Actor/Album';
 import AvatarActor from '@/components/Actor/AvatarActor';
 import Container from '@/components/template/Container';
@@ -36,6 +37,7 @@ export default function Actor() {
                 )}
             </Container>
             {actorDetails && <Album idActor={id as string} />}
+            {actorDetails && <ActorSimiliarMovie idActor={id as string} />}
         </Wrap>
     );
 }
