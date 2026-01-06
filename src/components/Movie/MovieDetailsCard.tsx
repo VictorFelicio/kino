@@ -23,16 +23,16 @@ export default function MovieDetailsCard(props: MovieDetailsCardProps) {
                 />
                 <Flex
                     col
-                    className="m-3 ml-8 gap-8 text-xl items-start"
+                    className="m-3 ml-8 lg:gap-8 gap-4 text-xl items-start"
                 >
                     <Title
                         text={props.movie.title}
                         aling="center"
-                        className="lg:text-start"
+                        className="lg:text-start m-0 lg:my-5"
                     />
                     <Description
                         text={props.movie.description}
-                        className="text-base"
+                        className="text-base mt-0"
                     />
 
                     <p>

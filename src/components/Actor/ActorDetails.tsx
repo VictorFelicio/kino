@@ -1,8 +1,9 @@
 'use client';
-import { XCircleIcon } from '@phosphor-icons/react';
+import { DnaIcon, MapPinAreaIcon, XCircleIcon } from '@phosphor-icons/react';
 import Description from '../template/Description';
 import Flex from '../template/Flex';
 import Title from '../template/Title';
+import { CalendarIcon } from '@phosphor-icons/react/dist/ssr';
 
 interface ActorDetailsProps {
     actor: ActorDetails;
@@ -32,12 +33,23 @@ export default function ActorDetails(props: ActorDetailsProps) {
                 aling="center"
                 text={props.actor.name}
             />
-            <Flex className="gap-5 flex-wrap font-semibold">
-                {props.actor.gender && <span>Gênero {props.actor.gender}</span>}
-                {props.actor.birth && (
-                    <span>Data de Nascimento {new Intl.DateTimeFormat('pt-BR').format(props.actor.birth)}</span>
+            <Flex className="gap-5 flex-wrap font-semibold text-balance text-center">
+                {props.actor.gender && (
+                    <span className="flex items-center gap-0.5">
+                        <span>{<DnaIcon size={20} />}</span>Gênero: {props.actor.gender}
+                    </span>
                 )}
-                {props.actor.gender && <span>Local de Nascimento {props.actor.birthLocal}</span>}
+                {props.actor.birth && (
+                    <span className="flex gap-0.5 items-center">
+                        <span>{<CalendarIcon size={20} />}</span>Data de Nascimento:{' '}
+                        {new Intl.DateTimeFormat('pt-BR').format(props.actor.birth)}
+                    </span>
+                )}
+                {props.actor.gender && (
+                    <span className="flex gap-0.5 items-center">
+                        <span>{<MapPinAreaIcon size={20} />}</span>Local de Nascimento: {props.actor.birthLocal}
+                    </span>
+                )}
             </Flex>
             <Flex
                 className="p-3 flex-1"

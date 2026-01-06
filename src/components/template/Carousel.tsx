@@ -29,7 +29,7 @@ function NextButton(props: NextButtonProps) {
             onMouseLeave={props.onMouseLeave}
             className={mergeClass(
                 `
-                group absolute top-0 flex h-full
+                group absolute top-0 flex lg:h-full h-1/2
                 cursor-pointer items-center justify-center px-4
                 focus:outline-none
                 `,
@@ -118,7 +118,7 @@ export default function Carousel(props: CarouselProps) {
 
     return (
         <Wrap className="relative">
-            <Container className="relative">
+            <Container className="relative w-5/6">
                 <Wrap>
                     <div
                         className="relative rounded-lg mb-5"

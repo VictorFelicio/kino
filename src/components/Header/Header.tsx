@@ -7,8 +7,8 @@ import { PopcornIcon } from '@phosphor-icons/react';
 export default function Header() {
     return (
         <Wrap className="bg-neutral-950">
-            <header className="p-4 px-32">
-                <Flex className="justify-between">
+            <header className="p-4 px-auto">
+                <Flex className="justify-around">
                     <Link
                         href={'/'}
                         className={`font-bold px-4 py-2 bg-red-kino
